@@ -1,0 +1,30 @@
+name: checks
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  fixtures:
+    name: fixture checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Merge rules (browser)
+        run: node check_merge.mjs
+
+      - name: Format readers
+        run: node check_formats.mjs
+
+      - name: Merge rules (CLI)
+        run: python3 build_schedule.py --check
