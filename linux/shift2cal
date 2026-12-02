@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Shift2Cal - desktop launcher.
+
+Opens the bundled schedule builder (index.html) in a Chrome/Chromium app window:
+its own taskbar entry and icon, no address bar, and the browser's native file
+picker, download and print dialogs. Falls back to the default browser when no
+Chromium-family browser is installed.
+
+  shift2cal             open the app
+  shift2cal --dry-run   print the command it would start
+  shift2cal --version
+"""
+
+from __future__ import annotations
+
+import os
+import shutil
+import sys
+from pathlib import Path
+
+VERSION = "3.1.0"
+APP_ID = "shift2cal"
+# Matches StartupWMClass in the .desktop file, so the shell groups the window
+# under this app and draws its icon.
+WM_CLASS = "Shift2Cal"
+INSTALLED_PAGE = Path("/usr/lib/shift2cal/index.html")
+
+# Every browser here understands --app and brings its own file picker, download
+# folder and print dialog. shutil.which covers the packaged install locations.
+BROWSERS = (
+    "google-chrome",
+    "google-chrome-stable",
+    "chromium",
+    "microsoft-edge-stable",
+    "brave-browser",
+    "vivaldi-stable",
+)
+
+
+def page_path() -> Path:
+    """The page: beside this script or one level up (the dev tree), else installed."""
+    here = Path(__file__).resolve().parent
+    for candidate in (here / "index.html", here.parent / "index.html"):
+        if candidate.is_file():
+            return candidate
+    return INSTALLED_PAGE
+
+
+def find_browser() -> str | None:
+    for name in BROWSERS:
+        found = shutil.which(name)
+        if found:
+            return found
+    return None
+
+
+def profile_dir() -> Path:
+    """The app's own browser profile, so the page keeps its localStorage."""
+    data = os.environ.get("XDG_DATA_HOME") or str(Path.home() / ".local" / "share")
+    profile = Path(data) / APP_ID / "browser"
+    profile.mkdir(parents=True, exist_ok=True)
+    return profile
+
+
+def app_command(browser: str, page: Path) -> list[str]:
+    return [
+        browser,
+        f"--app={page.as_uri()}",
+        f"--class={WM_CLASS}",
+        f"--user-data-dir={profile_dir()}",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--window-size=860,600",
+    ]
+
+
+def main(argv: list[str]) -> int:
+    args = argv[1:]
+    if "-h" in args or "--help" in args:
+        print(__doc__.strip())
+        return 0
+    if "--version" in args:
+        print(f"{APP_ID} {VERSION}")
+        return 0
+
+    page = page_path()
+    if not page.is_file():
+        print(f"shift2cal: the app page is missing: {page}", file=sys.stderr)
+        return 1
+
+    browser = find_browser()
+    opener = shutil.which("xdg-open")
+    command = app_command(browser, page) if browser else ([opener, page.as_uri()] if opener else [])
+    if not command:
+        print(
+            "shift2cal: found no Chrome/Chromium-based browser and no xdg-open.\n"
+            "Install chromium or google-chrome, or open this page in any browser:\n"
+            f"  {page}",
+            file=sys.stderr,
+        )
+        return 1
+
+    if "--dry-run" in args:
+        print(f"# page: {page}")
+        print(" ".join(command))
+        return 0
+
+    try:
+        os.execv(command[0], command)
+    except OSError as exc:
+        print(f"shift2cal: could not start {command[0]}: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))

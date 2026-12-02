@@ -1,0 +1,69 @@
+{
+  "note": "Shared expectations for the split-shift merge. Both runners must pass: python3 build_schedule.py --check and node check_merge.mjs. Each case is one working day with one or more shifts and exactly one expected merged event.",
+  "title": "Check 2026",
+  "cases": [
+    {
+      "name": "split shift with one break",
+      "shifts": [
+        { "date": "2026-12-01", "start_min": 645, "span": 75, "store": "0690" },
+        { "date": "2026-12-01", "start_min": 780, "span": 435, "store": "0690" }
+      ],
+      "expect": {
+        "date": "2026-12-01",
+        "start": 645,
+        "end": 1215,
+        "store": "0690",
+        "gaps": [[720, 780]],
+        "summary": "10:45 AM - 8:15 PM",
+        "description": "Shift at store 0690.\n10:45 AM - 8:15 PM (9h 30m start to finish, local time).\nBreak 12:00 PM - 1:00 PM (1h)."
+      }
+    },
+    {
+      "name": "single shift, no break",
+      "shifts": [
+        { "date": "2026-12-05", "start_min": 690, "span": 300, "store": "0690" }
+      ],
+      "expect": {
+        "date": "2026-12-05",
+        "start": 690,
+        "end": 990,
+        "store": "0690",
+        "gaps": [],
+        "summary": "11:30 AM - 4:30 PM",
+        "description": "Shift at store 0690.\n11:30 AM - 4:30 PM (5h start to finish, local time)."
+      }
+    },
+    {
+      "name": "shift running past midnight",
+      "shifts": [
+        { "date": "2026-12-31", "start_min": 1140, "span": 360, "store": "0690" }
+      ],
+      "expect": {
+        "date": "2026-12-31",
+        "start": 1140,
+        "end": 1500,
+        "store": "0690",
+        "gaps": [],
+        "summary": "7:00 PM - 1:00 AM",
+        "description": "Shift at store 0690.\n7:00 PM - 1:00 AM (6h start to finish, local time)."
+      }
+    },
+    {
+      "name": "three parts, two breaks",
+      "shifts": [
+        { "date": "2026-12-08", "start_min": 540, "span": 180, "store": "0690" },
+        { "date": "2026-12-08", "start_min": 780, "span": 150, "store": "0690" },
+        { "date": "2026-12-08", "start_min": 1020, "span": 120, "store": "0690" }
+      ],
+      "expect": {
+        "date": "2026-12-08",
+        "start": 540,
+        "end": 1140,
+        "store": "0690",
+        "gaps": [[720, 780], [930, 1020]],
+        "summary": "9:00 AM - 7:00 PM",
+        "description": "Shift at store 0690.\n9:00 AM - 7:00 PM (10h start to finish, local time).\nBreaks 12:00 PM - 1:00 PM (1h), 3:30 PM - 5:00 PM (1h 30m)."
+      }
+    }
+  ]
+}

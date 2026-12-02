@@ -1,0 +1,12 @@
+# Build output
+dist/
+*.deb
+
+# Generated schedules
+*.ics
+*.pdf
+
+# Python / local env
+__pycache__/
+*.pyc
+.env

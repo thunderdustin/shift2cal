@@ -1,0 +1,28 @@
+Package: shift2cal
+Version: @VERSION@
+Architecture: all
+Maintainer: Dustin <dustin@localhost>
+Installed-Size: @SIZE@
+Section: utils
+Priority: optional
+Depends: python3, xdg-utils
+Conflicts: shift-calendar
+Replaces: shift-calendar
+Suggests: chromium | google-chrome-stable
+Description: turn a schedule in any format into an .ics file and a PDF
+ Paste or drop whatever the schedule arrived as - the HTML export a scheduling
+ site produces, a PDF, an .ics, a spreadsheet (.xlsx/.csv), a Word document or
+ plain text - and the app lists it compactly: one line per working day with its
+ hours and any break, plus weekly totals. It then writes a calendar.ics for
+ Google Calendar, Apple Calendar or Outlook, and prints the same list to PDF.
+ .
+ Split shifts merge into one event per working day, from the earliest start to
+ the latest end, with any breaks listed by time and length. Events are titled
+ with the shift times alone.
+ .
+ Times can be pinned to any IANA timezone, so each shift lands at the correct
+ UTC instant even when the calendar app uses another zone, or left as floating
+ local times. The chosen timezone and the last export are remembered between
+ launches.
+ .
+ Everything runs offline from the bundled page; nothing is uploaded.

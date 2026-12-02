@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Shift2Cal
+GenericName=Schedule to Calendar
+Comment=Turn a schedule in any format into an .ics file and a PDF
+Exec=shift2cal
+Icon=shift2cal
+Terminal=false
+Categories=Office;
+Keywords=schedule;calendar;work;shifts;ics;timezone;pdf;xlsx;csv;docx;
+# Chrome does not implement startup notification, so asking for it only leaves
+# some shells waiting for a signal that never arrives.
+StartupNotify=false
+StartupWMClass=Shift2Cal

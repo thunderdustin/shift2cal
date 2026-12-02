@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift2Cal</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRiOGE2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBmNzY2ZSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxjbGlwUGF0aCBpZD0icGFnZSI+CiAgICAgIDxyZWN0IHg9IjEyIiB5PSIxNiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjM2IiByeD0iNSIvPgogICAgPC9jbGlwUGF0aD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9InVybCgjYmcpIi8+CiAgPGcgY2xpcC1wYXRoPSJ1cmwoI3BhZ2UpIj4KICAgIDxyZWN0IHg9IjEyIiB5PSIxNiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjM2IiBmaWxsPSIjZjhmYWZjIi8+CiAgICA8cmVjdCB4PSIxMiIgeT0iMTYiIHdpZHRoPSI0MCIgaGVpZ2h0PSI5IiBmaWxsPSIjMGY3NjZlIi8+CiAgICA8cmVjdCB4PSIxNyIgeT0iMzAiIHdpZHRoPSI3IiBoZWlnaHQ9IjYiIHJ4PSIxLjUiIGZpbGw9IiM5NGEzYjgiLz4KICAgIDxyZWN0IHg9IjI4LjUiIHk9IjMwIiB3aWR0aD0iNyIgaGVpZ2h0PSI2IiByeD0iMS41IiBmaWxsPSIjOTRhM2I4Ii8+CiAgICA8cmVjdCB4PSI0MCIgeT0iMzAiIHdpZHRoPSI3IiBoZWlnaHQ9IjYiIHJ4PSIxLjUiIGZpbGw9IiMwZDk0ODgiLz4KICAgIDxyZWN0IHg9IjE3IiB5PSI0MSIgd2lkdGg9IjciIGhlaWdodD0iNiIgcng9IjEuNSIgZmlsbD0iIzk0YTNiOCIvPgogICAgPHJlY3QgeD0iMjguNSIgeT0iNDEiIHdpZHRoPSI3IiBoZWlnaHQ9IjYiIHJ4PSIxLjUiIGZpbGw9IiM5NGEzYjgiLz4KICAgIDxyZWN0IHg9IjQwIiB5PSI0MSIgd2lkdGg9IjciIGhlaWdodD0iNiIgcng9IjEuNSIgZmlsbD0iI2UyZThmMCIvPgogIDwvZz4KICA8cmVjdCB4PSIxMiIgeT0iMTYiIHdpZHRoPSI0MCIgaGVpZ2h0PSIzNiIgcng9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBmNzY2ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMzUiLz4KICA8cmVjdCB4PSIyMSIgeT0iMTEiIHdpZHRoPSI0LjUiIGhlaWdodD0iMTAiIHJ4PSIyLjI1IiBmaWxsPSIjZjhmYWZjIi8+CiAgPHJlY3QgeD0iMzguNSIgeT0iMTEiIHdpZHRoPSI0LjUiIGhlaWdodD0iMTAiIHJ4PSIyLjI1IiBmaWxsPSIjZjhmYWZjIi8+Cjwvc3ZnPgo=">
+<style>
+  :root{
+    --bg:#0b0d10;
+    --panel:#12161c;
+    --panel-2:#151a21;
+    --line:rgba(255,255,255,.075);
+    --line-strong:rgba(255,255,255,.14);
+    --text:#e9ecf1;
+    --muted:#8a93a1;
+    --am:#2dd4bf;
+    --pm:#fbbf24;
+    --am-soft:rgba(45,212,191,.13);
+    --pm-soft:rgba(251,191,36,.13);
+    --danger:#f87171;
+    --ok:#34d399;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  [hidden]{display:none !important}
+  body{
+    /* A gradient with an explicit size is a 900x420 image, and background-repeat
+       starts out as repeat — so these glows used to tile all the way down the
+       page. no-repeat + fixed attachment keeps them to one glow at the top. */
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(70rem 32rem at 8% -4%, rgba(45,212,191,.10), transparent 66%),
+      radial-gradient(56rem 28rem at 96% -8%, rgba(251,191,36,.06), transparent 70%);
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"Helvetica Neue",Arial,sans-serif;
+    font-size:14px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- builder chrome ---------- */
+  .builder{border-bottom:1px solid var(--line);background:rgba(11,13,16,.86)}
+  .bar{
+    max-width:840px;margin:0 auto;padding:9px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  }
+  .brand{display:flex;flex-direction:column;line-height:1.25}
+  .brand strong{font-size:15px;font-weight:650;letter-spacing:-.01em}
+  .brand span{font-size:11px;color:var(--muted);letter-spacing:.02em}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  select,input[type=text]{
+    font:inherit;font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;
+    color:var(--text);background:var(--panel);border:1px solid var(--line-strong);
+    border-radius:9px;padding:6px 8px;outline:none;
+  }
+  select:focus,input[type=text]:focus{border-color:rgba(45,212,191,.55)}
+  #tzOther{width:190px}
+  .btn{
+    font:inherit;font-size:12.5px;font-weight:600;color:var(--text);
+    background:var(--panel);border:1px solid var(--line-strong);border-radius:9px;
+    padding:6px 11px;cursor:pointer;
+  }
+  .btn:hover:not(:disabled){border-color:rgba(255,255,255,.3);background:var(--panel-2)}
+  .btn.primary{background:rgba(45,212,191,.14);border-color:rgba(45,212,191,.42);color:#9ff0e4}
+  .btn.primary:hover{background:rgba(45,212,191,.2)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn.small{padding:4px 9px;font-size:11.5px}
+
+  .panel{max-width:840px;margin:0 auto;padding:0 18px 14px}
+  /* Empty state: one centred card, so a first launch is a prompt and not a void. */
+  #panel{min-height:calc(100vh - 60px);display:grid;place-items:center;padding:18px 18px 40px}
+  .dropcard{
+    width:100%;max-width:620px;text-align:center;
+    border:1px dashed var(--line-strong);border-radius:16px;padding:24px 24px 20px;
+    background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0));
+  }
+  .dropcard.drag{border-style:solid;border-color:var(--am);background:rgba(45,212,191,.06)}
+  .drop-title{margin:0;font-size:15.5px;font-weight:650;letter-spacing:-.01em}
+  .drop-hint{margin:6px auto 15px;max-width:46ch;color:var(--muted);font-size:12.5px;line-height:1.5}
+  .drop-hint code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:#c8ced8}
+  #src{
+    display:block;width:100%;margin-top:14px;min-height:76px;max-height:200px;resize:vertical;text-align:left;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.5;
+    color:#cfd6e0;background:var(--panel);border:1px solid var(--line-strong);
+    border-radius:10px;padding:10px 12px;outline:none;
+  }
+  #src:focus{border-color:rgba(45,212,191,.5)}
+  .panel-foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:9px}
+  .filebtn{
+    position:relative;overflow:hidden;display:inline-block;cursor:pointer;
+    font-size:12px;font-weight:600;color:#c8ced8;
+    border:1px dashed var(--line-strong);border-radius:9px;padding:6px 11px;
+  }
+  .filebtn:hover{border-color:rgba(255,255,255,.32);color:var(--text)}
+  .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .status{font-size:12px;color:var(--muted)}
+  #status{display:block;margin-top:12px}
+  .status.ok{color:var(--ok)}
+  .status.err{color:var(--danger)}
+  .summary{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+    background:var(--panel);border:1px solid var(--line-strong);border-radius:12px;padding:10px 14px;
+    font-size:12.5px;color:var(--muted)}
+  .summary b{color:#d6dce6;font-weight:600}
+
+  /* ---------- compact schedule ---------- */
+  .wrap{max-width:840px;margin:0 auto;padding:14px 18px 20px}
+  header.head{padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:2px}
+  h1{margin:0;font-size:19.5px;letter-spacing:-.015em;font-weight:650}
+  .sub{margin:3px 0 0;color:var(--muted);font-size:11.5px}
+  .sub b{color:#c8ced8;font-weight:600}
+  .tzbadge{display:inline-block;margin-left:6px;padding:0 6px;border-radius:20px;
+    background:rgba(45,212,191,.14);color:#8fe9dc;letter-spacing:.06em;font-size:9.5px;font-weight:650}
+  .stats{margin:5px 0 0;color:var(--muted);font-size:11.5px}
+  .stats b{color:#c8ced8;font-weight:600}
+
+  /* One dense row per working day, flowing into two columns. */
+  .sched{columns:2;column-gap:22px;padding-top:4px}
+  .wk{break-inside:avoid;margin:0}
+  .wk-h{display:flex;align-items:baseline;gap:7px;margin:7px 0 1px;
+    padding-bottom:2px;border-bottom:1px solid var(--line);
+    font-size:9.5px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .wk-h em{font-style:normal;letter-spacing:0;text-transform:none;color:#59626f;font-size:10px}
+  .wk-h b{margin-left:auto;color:#c3cad4;font-size:11px;letter-spacing:0;text-transform:none;
+    font-variant-numeric:tabular-nums;font-weight:600}
+  .row{display:grid;grid-template-columns:60px 100px 42px minmax(0,1fr);gap:7px;align-items:baseline;
+    padding:1px 0 1px 7px;border-left:2px solid transparent;font-size:11.5px;line-height:1.3}
+  .row.am{border-left-color:var(--am)}
+  .row.pm{border-left-color:var(--pm)}
+  .row .d{font-weight:600;color:#c8ced8;white-space:nowrap}
+  .row .t{color:#e9ecf1;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .row .h{color:#aeb7c4;font-variant-numeric:tabular-nums;text-align:right;font-size:11px}
+  .row .b{color:#767f8d;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .note{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:10.5px;line-height:1.5}
+  .note b{color:#c3cad4;font-weight:600}
+
+  @media screen and (max-width:740px){
+    .wrap{padding:14px 13px 20px}
+    .sched{columns:1}
+  }
+
+  /* ---------- print / save as PDF ---------- */
+  @media print{
+    @page{size:A4;margin:10mm}
+    body{
+      background:#fff;color:#111;font-size:10px;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    }
+    .builder{display:none !important}
+    .wrap{max-width:none;padding:0}
+    h1{font-size:16px}
+    .sub,.stats{margin-top:2px;font-size:9px;color:#444}
+    .sub b,.stats b{color:#111}
+    .tzbadge{background:#eef2f5;color:#333;font-size:8px;padding:0 4px}
+    .sched{columns:2;column-gap:12mm;padding-top:2px}
+    .wk-h{margin:6px 0 2px;padding-bottom:1px;border-color:#c9cdd4;font-size:7.5px;color:#555}
+    .wk-h b{font-size:8.5px;color:#111}
+    .wk-h em{font-size:7.5px;color:#777}
+    .row{padding:1px 0 1px 5px;font-size:8.5px;gap:5px;
+      grid-template-columns:46px 76px 32px minmax(0,1fr)}
+    .row .d,.row .t{color:#111}
+    .row .h{color:#333;font-size:8px}
+    .row .b{color:#555;font-size:7.5px}
+    .note{border-color:#c9cdd4;color:#444;font-size:7.5px;margin-top:8px;padding-top:5px}
+  }
+</style>
+</head>
+<body>
+
+<div class="builder" id="builder">
+  <div class="bar">
+    <div class="brand">
+      <strong>Shift2Cal</strong>
+      <span>Any schedule &rarr; .ics and PDF</span>
+    </div>
+    <div class="controls">
+      <select id="tzSelect" aria-label="Timezone" title="Timezone">
+        <option value="__sys">This device</option>
+        <option value="America/New_York">Eastern</option>
+        <option value="America/Chicago">Central</option>
+        <option value="America/Denver">Mountain</option>
+        <option value="America/Phoenix">Arizona</option>
+        <option value="America/Los_Angeles">Pacific</option>
+        <option value="America/Anchorage">Alaska</option>
+        <option value="Pacific/Honolulu">Hawaii</option>
+        <option value="__other">Other&hellip;</option>
+        <option value="">Floating (as printed)</option>
+      </select>
+      <input type="text" id="tzOther" placeholder="Area/City, e.g. Europe/London" hidden>
+      <button class="btn primary" id="buildBtn">Build</button>
+      <button class="btn" id="icsBtn" disabled>Download .ics</button>
+      <button class="btn" id="pdfBtn" disabled>Print / PDF</button>
+    </div>
+  </div>
+
+  <div class="panel" id="panel">
+    <div class="dropcard" id="drop">
+      <p class="drop-title">Drop a schedule here</p>
+      <p class="drop-hint">The portal's <code>.html</code> export, a PDF, <code>.ics</code>, spreadsheet (<code>.xlsx</code> / <code>.csv</code>), Word (<code>.docx</code>) or plain text. Nothing is uploaded &mdash; the calendar is built inside this page.</p>
+      <label class="filebtn">Choose file&hellip;<input type="file" id="fileInput" accept=".html,.htm,.pdf,.ics,.txt,.csv,.tsv,.xlsx,.xlsm,.docx,text/*,application/pdf,text/calendar"></label>
+      <textarea id="src" spellcheck="false" placeholder="&hellip;or paste anything: the export's HTML, a schedule email, or lines like “Mon 12/1 10:45 AM – 8:15 PM”"></textarea>
+      <span class="status" id="status">Paste or drop a schedule to begin.</span>
+    </div>
+  </div>
+
+  <div class="panel" id="summaryPanel" hidden>
+    <div class="summary">
+      <span id="summaryText"></span>
+      <span class="status" id="summaryStatus"></span>
+      <button class="btn small" id="editBtn">Edit export</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" id="out" hidden>
+  <header class="head">
+    <h1 id="headTitle"></h1>
+    <p class="sub" id="headSub"></p>
+    <p class="stats" id="stats"></p>
+  </header>
+
+  <div class="sched" id="weeks"></div>
+
+  <p class="note" id="note"></p>
+</div>
+
+<script>
+"use strict";
+
+/* ---------------------------------------------------------------- helpers */
+
+const $ = (id) => document.getElementById(id);
+const pad2 = (n) => String(n).padStart(2, "0");
+const enc = new TextEncoder();
+
+const MONTH_NAMES = ["january","february","march","april","may","june",
+                     "july","august","september","october","november","december"];
+const MON_S = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONTHS = {};
+MONTH_NAMES.forEach((name, i) => { MONTHS[name] = i + 1; MONTHS[name.slice(0, 3)] = i + 1; });
+MONTHS.sept = 9;
+
+const isoOf = (d) => `${d.y}-${pad2(d.mo)}-${pad2(d.d)}`;
+const parseISO = (s) => {
+  const [y, mo, d] = s.split("-").map(Number);
+  return new Date(y, mo - 1, d);
+};
+const dayDiff = (a, b) => Math.round((b - a) / 86400000);
+
+/* ---------------------------------------------------------------- parsing */
+
+const DAY_MARKER = /id\s*=\s*["']dayContainer["']/i;
+const DATE_RE = /(\d{1,2})\s*\/\s*(\d{1,2})/;
+// "11:45A - 06:15P", "9:45 AM – 1:00 PM", "10:45-12:00" (24h)
+const SHIFT_RE = /(\d{1,2}:\d{2})\s*([AaPp][Mm]?)?\s*(?:-|–|—|−|\bto\b)\s*(\d{1,2}:\d{2})\s*([AaPp][Mm]?)?/g;
+const STORE_RE = /@\s*([A-Za-z0-9][A-Za-z0-9_-]*)/;
+const TITLE_RES = [
+  /title-format[\s\S]{0,600}?>\s*([A-Za-z]{3,9})\s+(\d{4})\s*</i,
+  /([A-Za-z]{3,9})\s+(\d{4})/i,
+];
+
+function toMinutes(hhmm, meridiem) {
+  const [h, m] = hhmm.split(":").map(Number);
+  if (m > 59) throw new Error(`bad minutes in time "${hhmm}"`);
+  let hour = h;
+  if (meridiem) {
+    const mer = meridiem[0].toUpperCase();
+    if (h > 12) throw new Error(`"${hhmm}${mer}" is not a valid 12-hour clock time`);
+    hour = h % 12;
+    if (mer === "P") hour += 12;
+  } else if (h > 23) {
+    throw new Error(`bad hour in time "${hhmm}"`);
+  }
+  return hour * 60 + m;
+}
+
+function anchorDate(text) {
+  for (const re of TITLE_RES) {
+    const m = re.exec(text);
+    if (m && MONTHS[m[1].toLowerCase()]) {
+      return { month: MONTHS[m[1].toLowerCase()], year: Number(m[2]) };
+    }
+  }
+  throw new Error("could not find the month/year heading (e.g. “December 2026”) in the export");
+}
+
+function makeDate(y, mo, d) {
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  const ok = dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d;
+  return ok ? dt : null;
+}
+
+/** Grids show neighbouring months, so 11/29 and 01/02 belong to the years either side. */
+function resolveDate(mo, d, anchorMonth, anchorYear) {
+  const anchor = Date.UTC(anchorYear, anchorMonth - 1, 1);
+  let best = null;
+  for (const y of [anchorYear - 1, anchorYear, anchorYear + 1]) {
+    const cand = makeDate(y, mo, d);
+    if (!cand) continue;
+    const delta = Math.abs(cand.getTime() - anchor);
+    if (!best || delta < best.delta) best = { delta, y };
+  }
+  return best ? { y: best.y, mo, d } : null;
+}
+
+function parseExport(text) {
+  const anchor = anchorDate(text);
+  const title = `${fullMonth(anchor.month)} ${anchor.year}`;
+  const chunks = text.split(DAY_MARKER).slice(1);
+  if (!chunks.length) {
+    throw new Error("no day cells found — is this a work-schedule export HTML file?");
+  }
+
+  const shifts = [];
+  const warnings = [];
+
+  for (const chunk of chunks) {
+    const dm = DATE_RE.exec(chunk);
+    if (!dm) continue;
+    const mo = Number(dm[1]), day = Number(dm[2]);
+    if (!(mo >= 1 && mo <= 12 && day >= 1 && day <= 31)) continue;
+    const date = resolveDate(mo, day, anchor.month, anchor.year);
+    if (!date) continue;
+
+    const found = [];
+    for (const m of chunk.matchAll(SHIFT_RE)) {
+      const after = chunk.slice(m.index + m[0].length, m.index + m[0].length + 80);
+      const store = STORE_RE.exec(after);
+      found.push({
+        date,
+        startMin: toMinutes(m[1], m[2]),
+        endMin: toMinutes(m[3], m[4]),
+        store: store ? store[1] : "",
+      });
+    }
+    if (!found.length) continue;
+
+    for (const s of found) {
+      let span = s.endMin - s.startMin;
+      if (span <= 0) span += 1440;              // runs past midnight
+      if (span > 960) {
+        warnings.push(`${isoOf(date)} shift ${fmtTime(s.startMin)} is ${hoursLabel(span)} long — check the export`);
+      }
+      s.span = span;
+    }
+
+    shifts.push(...found);
+  }
+
+  if (!shifts.length) throw new Error("no shifts found in the export");
+  shifts.sort((a, b) => isoOf(a.date).localeCompare(isoOf(b.date)) || a.startMin - b.startMin);
+  return { shifts, title, warnings };
+}
+
+function fullMonth(mo) { return MONTH_NAMES[mo - 1].replace(/^./, (c) => c.toUpperCase()); }
+
+/* ---------------------------------------------------------------- any format */
+
+/* Every importer ends at the same place: a list of shifts with a date, a start
+   minute and a span. mergeByDay then folds one day's parts into a single event,
+   so a split shift and a two-row spreadsheet land on the same calendar entry.
+
+   Accepted: the portal's HTML export, any HTML table from an email, .ics,
+   .csv/.tsv, .xlsx, .docx, PDF text, and lines typed or pasted by hand. */
+
+const IMAGE_EXT = /\.(png|jpe?g|gif|webp|bmp|heic|heif|tiff?|avif)$/i;
+
+const ENTITIES = {
+  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ",
+  ndash: "–", mdash: "—", hellip: "…", middot: "·", bull: "•",
+  lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", deg: "°", times: "×",
+};
+
+function decodeEntities(s) {
+  return s.replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, (whole, body) => {
+    if (body[0] === "#") {
+      const hex = body[1] === "x" || body[1] === "X";
+      const code = parseInt(body.slice(hex ? 2 : 1), hex ? 16 : 10);
+      return Number.isFinite(code) && code > 0 && code < 0x110000
+        ? String.fromCodePoint(code) : whole;
+    }
+    const named = ENTITIES[body.toLowerCase()];
+    return named === undefined ? whole : named;
+  });
+}
+
+function fmtBytes(n) {
+  if (!n) return "0 KB";
+  return n > 1024 * 1024 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
+}
+
+/* ---- loose times and dates ---- */
+
+// "10:45", "9", "6:15 PM", "9a" — a clock reading with any amount of detail.
+const TIME_PART = "(\\d{1,2})(?::(\\d{2}))?\\s*([AaPp])?\\.?(?:[Mm]\\.?)?";
+const RANGE_RE = new RegExp(TIME_PART + "\\s*(?:-|–|—|−|to)\\s*" + TIME_PART, "g");
+
+function minutesOf(h, mi, ap) {
+  if (!ap) return (h % 24) * 60 + mi;
+  return ((h % 12) + (ap.toUpperCase() === "P" ? 12 : 0)) * 60 + mi;
+}
+
+/** Every "a - b" clock range on a line, as {start, span}. Junk like "12-1" drops out. */
+function findRanges(line) {
+  const out = [];
+  for (const m of line.matchAll(RANGE_RE)) {
+    const h1 = +m[1], mi1 = m[2] ? +m[2] : 0, ap1 = m[3];
+    const h2 = +m[4], mi2 = m[5] ? +m[5] : 0, ap2 = m[6];
+    if (mi1 > 59 || mi2 > 59) continue;
+    const clock = m[2] !== undefined && m[5] !== undefined;
+    if (!ap1 && !ap2 && !clock) continue;        // a date range, not a shift
+    if (ap1 && (h1 < 1 || h1 > 12)) continue;
+    if (ap2 && (h2 < 1 || h2 > 12)) continue;
+    if (!ap1 && h1 > 23) continue;
+    if (!ap2 && h2 > 23) continue;
+    const start = minutesOf(h1, mi1, ap1);
+    let span = minutesOf(h2, mi2, ap2 || ap1) - start;
+    if (span <= 0) span += 1440;                 // runs past midnight
+    out.push({ start, span });
+  }
+  return out;
+}
+
+const normYear = (y) => (y >= 100 ? y : y < 70 ? 2000 + y : 1900 + y);
+
+function findDateToken(s) {
+  let m;
+  if ((m = /\b(\d{4})-(\d{1,2})-(\d{1,2})\b/.exec(s))) return { y: +m[1], mo: +m[2], d: +m[3] };
+  if ((m = /\b(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})\b/.exec(s))) return { y: normYear(+m[3]), mo: +m[1], d: +m[2] };
+  if ((m = /\b(\d{1,2})-(\d{1,2})-(\d{2,4})\b/.exec(s))) return { y: normYear(+m[3]), mo: +m[1], d: +m[2] };
+  if ((m = /\b([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b/.exec(s))) {
+    const mo = MONTHS[m[1].toLowerCase()];
+    if (mo) return { mo, d: +m[2] };
+  }
+  if ((m = /\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\b/.exec(s))) {
+    const mo = MONTHS[m[2].toLowerCase()];
+    if (mo) return { mo, d: +m[1] };
+  }
+  if ((m = /\b(\d{1,2})\s*\/\s*(\d{1,2})\b/.exec(s))) return { mo: +m[1], d: +m[2] };
+  return null;
+}
+
+/** Month/year the text is for, so 11/29 and 01/02 land in the neighbouring years. */
+function textAnchor(text) {
+  const m = /\b([A-Za-z]{3,9})\s+(\d{4})\b/.exec(text);
+  if (m && MONTHS[m[1].toLowerCase()]) {
+    return { month: MONTHS[m[1].toLowerCase()], year: +m[2] };
+  }
+  const now = new Date();
+  return { month: now.getMonth() + 1, year: now.getFullYear() };
+}
+
+function dateFor(tok, anchor) {
+  if (!(tok.mo >= 1 && tok.mo <= 12 && tok.d >= 1 && tok.d <= 31)) return null;
+  if (tok.y) return makeDate(tok.y, tok.mo, tok.d) ? { y: tok.y, mo: tok.mo, d: tok.d } : null;
+  return resolveDate(tok.mo, tok.d, anchor.month, anchor.year);
+}
+
+/* ---- one working day, from text ---- */
+
+function shiftFromRange(date, startMin, span, store) {
+  return { date, startMin, span, store: store || "" };
+}
+
+function shiftsFromLine(line, date) {
+  const store = (STORE_RE.exec(line) || [, ""])[1];
+  return findRanges(line).map((r) => shiftFromRange(date, r.start, r.span, store));
+}
+
+function longShiftWarnings(shifts) {
+  const out = [];
+  for (const s of shifts) {
+    if (s.span > 960) {
+      out.push(`${isoOf(s.date)} shift ${fmtTime(s.startMin)} is ${hoursLabel(s.span)} long — check the input`);
+    }
+  }
+  return out;
+}
+
+/** "break 12:00p–1:00p (1h)" is an annotation on the day already read, not
+    another shift — the app's own PDF prints one under every split day. */
+const BREAK_LINE = /^\s*(breaks?|meal|lunch|unpaid)\b/i;
+
+/** Cut `gap` out of the pending day's shift that contains it. */
+function splitAround(shifts, date, gap) {
+  for (let i = shifts.length - 1; i >= 0; i--) {
+    const s = shifts[i];
+    if (isoOf(s.date) !== isoOf(date)) break;      // only this day's own parts
+    const end = s.startMin + s.span;
+    if (gap.start > s.startMin && gap.start + gap.span < end) {
+      shifts.splice(i, 1,
+        shiftFromRange(date, s.startMin, gap.start - s.startMin, s.store),
+        shiftFromRange(date, gap.start + gap.span, end - gap.start - gap.span, s.store));
+      return true;
+    }
+  }
+  return false;
+}
+
+/** Free text: a date line, then any number of time ranges, which may run onto
+    the lines below it ("Dec 1" / "10:45 – 12:00" / "1:00 – 8:15"). */
+function shiftsFromText(text) {
+  const anchor = textAnchor(text);
+  const shifts = [];
+  let pending = null;
+
+  for (const raw of text.replace(/\r/g, "").split("\n")) {
+    const line = raw.replace(/[\u00a0\u200b]/g, " ").trim();
+    if (!line) continue;
+
+    const tok = findDateToken(line);
+    const date = tok ? dateFor(tok, anchor) : null;
+    if (date) {
+      shifts.push(...shiftsFromLine(line, date));
+      pending = date;                     // times on the next line belong here too
+      continue;
+    }
+    if (!pending) continue;
+    const gap = BREAK_LINE.test(line) ? findRanges(line)[0] : null;
+    if (gap && splitAround(shifts, pending, gap)) continue;
+    shifts.push(...shiftsFromLine(line, pending));
+  }
+  return { shifts, warnings: longShiftWarnings(shifts) };
+}
+
+/* ---- html ---- */
+
+function htmlToText(html) {
+  return decodeEntities(html
+    .replace(/<(script|style|head)\b[\s\S]*?<\/\1>/gi, "\n")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(td|th)>/gi, "\t")
+    .replace(/<\/(tr|p|div|li|h[1-6]|table|section|article|header|footer)>/gi, "\n")
+    .replace(/<[^>]*>/g, " "))
+    .replace(/[ \t]*\n[ \t]*/g, "\n");
+}
+
+function parseHtml(text) {
+  if (/id\s*=\s*["']dayContainer["']/i.test(text)) {
+    try { return parseExport(text); } catch (err) { /* not the usual export */ }
+  }
+  return shiftsFromText(htmlToText(text));
+}
+
+/* ---- spreadsheet rows (csv, tsv, and xlsx converted to tsv) ---- */
+
+const FIELD_WORDS = {
+  date: ["date", "day", "shift date", "work date", "workday", "calendar date"],
+  start: ["start", "start time", "in", "clock in", "time in", "shift start", "begin", "begins", "from"],
+  end: ["end", "end time", "out", "clock out", "time out", "shift end", "finish", "until", "to"],
+  hours: ["hours", "hrs", "total", "total hours", "length", "duration", "paid hours"],
+  store: ["store", "location", "site", "branch", "dept", "department", "unit", "position", "job"],
+  brk: ["break", "meal", "lunch", "unpaid", "break time"],
+};
+
+const normHeader = (s) => String(s || "").toLowerCase().replace(/[^a-z]+/g, " ").trim();
+
+function hitsWord(key, word) {
+  return key === word || key.split(" ").includes(word) ||
+    key.startsWith(word + " ") || key.endsWith(" " + word);
+}
+
+function headerMap(row) {
+  const map = {};
+  let hits = 0;
+  (row || []).forEach((cell, i) => {
+    const key = normHeader(cell);
+    if (!key) return;
+    for (const [field, words] of Object.entries(FIELD_WORDS)) {
+      if (map[field] !== undefined) continue;
+      if (words.some((w) => hitsWord(key, w))) { map[field] = i; hits++; break; }
+    }
+  });
+  return hits >= 2 && map.date !== undefined ? map : null;
+}
+
+function csvRows(text, delim) {
+  const rows = [];
+  let row = [], cell = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false;
+      } else cell += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === delim) { row.push(cell); cell = ""; }
+    else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (ch !== "\r") cell += ch;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter((r) => r.some((c) => c.trim()));
+}
+
+function pickDelim(text) {
+  const first = text.split(/\r?\n/).find((l) => l.trim()) || "";
+  for (const d of ["\t", ",", ";", "|"]) if (first.split(d).length >= 3) return d;
+  return text.includes("\t") ? "\t" : ",";
+}
+
+function cellMinutes(cell) {
+  const m = /^\s*(\d{1,2})(?::(\d{2}))?\s*([AaPp])?\.?(?:[Mm]\.?)?\s*$/.exec(String(cell || ""));
+  if (!m) return null;
+  const h = +m[1], mi = m[2] ? +m[2] : 0, ap = m[3];
+  if (mi > 59) return null;
+  if (ap ? h < 1 || h > 12 : h > 23) return null;
+  return minutesOf(h, mi, ap);
+}
+
+function shiftsFromRows(rows) {
+  if (!rows.length) return { shifts: [], warnings: [], skipped: 0 };
+
+  const header = headerMap(rows[0]);
+  const cols = header || { date: 0, start: 1, end: 2 };
+  const anchor = textAnchor(rows.map((r) => r.join(" ")).join("\n"));
+  const shifts = [];
+  let skipped = 0;
+
+  for (const row of rows.slice(header ? 1 : 0)) {
+    const joined = row.join("  ");
+    const tok = findDateToken(row[cols.date] ?? joined);
+    const date = tok ? dateFor(tok, anchor) : null;
+    if (!date) continue;
+
+    const store = cols.store !== undefined ? row[cols.store] || "" : "";
+    let start = cols.start !== undefined ? cellMinutes(row[cols.start]) : null;
+    let end = cols.end !== undefined ? cellMinutes(row[cols.end]) : null;
+
+    if (start === null || end === null) {
+      // A "Time" or "Notes" column holding "10:45 AM - 8:15 PM" still works.
+      const found = shiftsFromLine(joined, date);
+      if (found.length) { shifts.push(...found); continue; }
+      if (start !== null && cols.hours !== undefined) {
+        const hrs = Number(String(row[cols.hours]).replace(/[^\d.]/g, ""));
+        if (hrs > 0 && hrs < 24) end = start + Math.round(hrs * 60);
+      }
+    }
+    if (start === null || end === null) { skipped++; continue; }
+
+    let span = end - start;
+    if (span <= 0) span += 1440;
+
+    let parts = [[start, start + span]];
+    if (cols.brk !== undefined) {
+      const gap = findRanges(String(row[cols.brk] || ""))[0];
+      if (gap && gap.start > start && gap.start + gap.span < start + span) {
+        parts = [[start, gap.start], [gap.start + gap.span, start + span]];
+      }
+    }
+    for (const [a, b] of parts) shifts.push(shiftFromRange(date, a, b - a, store));
+  }
+
+  const warnings = longShiftWarnings(shifts);
+  if (skipped) warnings.push(`${skipped} row${skipped === 1 ? "" : "s"} had a date but no start and end time — skipped`);
+  return { shifts, warnings };
+}
+
+/* ---- ics ---- */
+
+function unfoldIcs(ics) {
+  const out = [];
+  for (const raw of ics.split(/\r\n|\n|\r/)) {
+    if (!raw) continue;
+    if ((raw[0] === " " || raw[0] === "\t") && out.length) out[out.length - 1] += raw.slice(1);
+    else out.push(raw);
+  }
+  return out;
+}
+
+/** An instant, as the wall clock of the zone the app is showing. */
+function wallParts(ms, timeZone, tries = 2) {
+  if (!timeZone) timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  let parts;
+  try {
+    parts = new Intl.DateTimeFormat("en-US", {
+      hour12: false, timeZone,
+      year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit",
+    }).formatToParts(new Date(ms));
+  } catch {
+    if (tries <= 0) return { y: 1970, mo: 1, d: 1, minutes: 0 };
+    return wallParts(ms, Intl.DateTimeFormat().resolvedOptions().timeZone, tries - 1);
+  }
+  const get = (t) => Number(parts.find((p) => p.type === t).value);
+  const hour = get("hour") === 24 ? 0 : get("hour");
+  return { y: get("year"), mo: get("month"), d: get("day"), minutes: hour * 60 + get("minute") };
+}
+
+function icsStamp(prop, tzName) {
+  const m = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/.exec(String(prop.value || "").trim());
+  if (!m || m[4] === undefined) return null;                 // all-day events have no clock
+  const y = +m[1], mo = +m[2], d = +m[3], hh = +m[4], mi = +m[5];
+  const minutes = hh * 60 + mi;
+  const tzid = prop.params.map((p) => /^TZID=(.*)$/i.exec(p)).find(Boolean);
+
+  if (!m[7] && !tzid) {
+    return { ms: Date.UTC(y, mo - 1, d, hh, mi), wall: { y, mo, d, minutes } };
+  }
+  const zone = m[7] ? "UTC" : tzid[1];
+  // wallToUtcMs takes the month 1-12 (it subtracts one itself).
+  const ms = validZone(zone) ? wallToUtcMs(y, mo, d, minutes, zone) : Date.UTC(y, mo - 1, d, hh, mi);
+  return { ms, wall: wallParts(ms, tzName) };
+}
+
+function parseIcs(text, tzName) {
+  const events = [];
+  let cur = null;
+  for (const line of unfoldIcs(text)) {
+    if (line === "BEGIN:VEVENT") { cur = {}; continue; }
+    if (line === "END:VEVENT") { if (cur) events.push(cur); cur = null; continue; }
+    if (!cur) continue;
+    const at = line.indexOf(":");
+    if (at < 0) continue;
+    const left = line.slice(0, at), value = line.slice(at + 1);
+    const [key, ...params] = left.split(";");
+    cur[key.toUpperCase()] = { value, params };
+  }
+
+  const shifts = [];
+  let skipped = 0;
+  for (const ev of events) {
+    const start = ev.DTSTART ? icsStamp(ev.DTSTART, tzName) : null;
+    const end = ev.DTEND ? icsStamp(ev.DTEND, tzName) : null;
+    if (!start || !end) { skipped++; continue; }
+    const span = Math.round((end.ms - start.ms) / 60000);
+    if (!(span > 0) || span >= 1440) { skipped++; continue; }
+    const w = start.wall;
+    shifts.push(shiftFromRange(
+      { y: w.y, mo: w.mo, d: w.d }, w.minutes, span,
+      ev.LOCATION ? ev.LOCATION.value.slice(0, 40) : "",
+    ));
+  }
+
+  const warnings = longShiftWarnings(shifts);
+  if (skipped) warnings.push(`${skipped} event${skipped === 1 ? "" : "s"} had no usable start/end time — skipped`);
+  return { shifts, warnings };
+}
+
+/* ---- zip containers: .xlsx and .docx ---- */
+
+async function inflate(bytes, format) {
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream(format));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+function latin1(u8) {
+  let s = "";
+  for (let i = 0; i < u8.length; i += 8192) {
+    s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192));
+  }
+  return s;
+}
+
+async function unzip(u8) {
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  let eocd = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 66000); i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error("that archive isn't a valid .xlsx or .docx");
+
+  const files = new Map();
+  const count = dv.getUint16(eocd + 10, true);
+  let off = dv.getUint32(eocd + 16, true);
+
+  for (let n = 0; n < count && off + 46 <= u8.length; n++) {
+    if (dv.getUint32(off, true) !== 0x02014b50) break;
+    const method = dv.getUint16(off + 10, true);
+    const compSize = dv.getUint32(off + 20, true);
+    const nameLen = dv.getUint16(off + 28, true);
+    const extraLen = dv.getUint16(off + 30, true);
+    const commentLen = dv.getUint16(off + 32, true);
+    const localOff = dv.getUint32(off + 42, true);
+    const name = new TextDecoder().decode(u8.subarray(off + 46, off + 46 + nameLen));
+
+    if (localOff + 30 <= u8.length) {
+      const lnameLen = dv.getUint16(localOff + 26, true);
+      const lextraLen = dv.getUint16(localOff + 28, true);
+      const start = localOff + 30 + lnameLen + lextraLen;
+      files.set(name, { method, data: u8.subarray(start, start + compSize) });
+    }
+    off += 46 + nameLen + extraLen + commentLen;
+  }
+  return files;
+}
+
+async function unzipText(files, name) {
+  const entry = files.get(name);
+  if (!entry) return "";
+  const bytes = entry.method === 0 ? entry.data : await inflate(entry.data, "deflate-raw");
+  return new TextDecoder().decode(bytes);
+}
+
+const xmlText = (xml) => decodeEntities([...xml.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((m) => m[1]).join(""));
+
+const xlTime = (frac) => {
+  let mins = Math.round(frac * 1440) % 1440;
+  return `${pad2(Math.floor(mins / 60))}:${pad2(mins % 60)}`;
+};
+
+/** Excel stores dates as serial numbers and times as fractions of a day. */
+function xlValue(raw) {
+  const text = String(raw).trim();
+  const n = Number(text);
+  if (text === "" || !Number.isFinite(n)) return raw;
+  if (n >= 20000 && n < 80000) {
+    const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(n) * 86400000);
+    const day = `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
+    const frac = n - Math.floor(n);
+    return frac > 0.001 ? `${day} ${xlTime(frac)}` : day;
+  }
+  if (n > 0 && n < 1) return xlTime(n);
+  return raw;
+}
+
+const colIndex = (letters) => [...letters].reduce((n, ch) => n * 26 + (ch.charCodeAt(0) - 64), 0) - 1;
+
+/** First worksheet -> tab-separated text, so it goes through the same row reader. */
+async function xlsxTsv(files) {
+  const shared = [];
+  for (const m of (await unzipText(files, "xl/sharedStrings.xml")).matchAll(/<si>([\s\S]*?)<\/si>/g)) {
+    shared.push(xmlText(m[1]));
+  }
+
+  const sheetName = [...files.keys()].filter((n) => /^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort()[0];
+  const sheet = await unzipText(files, sheetName || "xl/worksheets/sheet1.xml");
+  if (!sheet) throw new Error("that spreadsheet has no readable sheet");
+
+  const lines = [];
+  for (const rowM of sheet.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)) {
+    const cells = {};
+    for (const cM of rowM[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      const attrs = cM[1], inner = cM[2] || "";
+      const ref = /r="([A-Z]+)\d+"/.exec(attrs);
+      if (!ref) continue;
+      const type = /t="([^"]+)"/.exec(attrs);
+      const v = /<v>([\s\S]*?)<\/v>/.exec(inner);
+      let value = "";
+      if (type && type[1] === "s") value = shared[Number(v ? v[1] : -1)] ?? "";
+      else if (type && (type[1] === "inlineStr" || type[1] === "str")) value = xmlText(inner);
+      else if (v) value = xlValue(v[1]);
+      cells[colIndex(ref[1])] = value;
+    }
+    const width = Math.max(-1, ...Object.keys(cells).map(Number)) + 1;
+    lines.push(Array.from({ length: width }, (_, i) => cells[i] ?? "").join("\t"));
+  }
+  return lines.join("\n");
+}
+
+async function docxText(files) {
+  const xml = await unzipText(files, "word/document.xml");
+  if (!xml) throw new Error("that .docx has no readable document body");
+  return decodeEntities(xml
+    .replace(/<w:tab[^>]*\/>/g, "\t")
+    .replace(/<w:br[^>]*\/>/g, "\n")
+    .replace(/<\/w:tc>/g, "\t")
+    .replace(/<\/w:(p|tr)>/g, "\n")
+    .replace(/<[^>]+>/g, ""))
+    .replace(/[ \t]*\n[ \t]*/g, "\n");
+}
+
+/* ---- pdf: best effort, text layer only ---- */
+
+const PDF_ESCAPES = { n: "\n", r: "\r", t: "\t", b: "\b", f: "\f" };
+
+/* Print-to-PDF output is mostly Identity-H: the text operators carry glyph IDs
+   in hex strings, and the glyph -> character table lives in each font's
+   /ToUnicode CMap. Without reading those CMaps a PDF page looks like noise. */
+
+function pdfObjectOffsets(raw) {
+  const hits = [];
+  for (const m of raw.matchAll(/(\d+)\s+0\s+obj\b/g)) {
+    hits.push({ num: +m[1], from: m.index + m[0].length });
+  }
+  const found = new Map();
+  hits.forEach((hit, i) => {
+    found.set(hit.num, { from: hit.from, to: i + 1 < hits.length ? hits[i + 1].from : raw.length });
+  });
+  return found;
+}
+
+function pdfStreamAt(u8, raw, from, to) {
+  const at = raw.indexOf("stream", from);
+  if (at < 0 || at > to) return null;
+  let start = at + 6;
+  if (raw[start] === "\r") start++;
+  if (raw[start] === "\n") start++;
+  const end = raw.indexOf("endstream", start);
+  if (end < 0) return null;
+
+  // The bytes before "endstream" include its line break, and the inflater treats
+  // that as trailing junk, so trust /Length when it is sane and trim otherwise.
+  const declared = /\/Length\s+(\d+)/.exec(raw.slice(Math.max(from, at - 400), at));
+  let stop = declared && start + +declared[1] <= end ? start + +declared[1] : end;
+  while (stop > start && (u8[stop - 1] === 0x0a || u8[stop - 1] === 0x0d)) stop--;
+
+  return u8.subarray(start, stop);
+}
+
+async function pdfStreamText(u8, raw, from, to) {
+  let bytes = pdfStreamAt(u8, raw, from, to);
+  if (!bytes) return "";
+  if (bytes[0] === 0x78) {
+    try { bytes = await inflate(bytes, "deflate"); } catch { return ""; }
+  }
+  return latin1(bytes);
+}
+
+const hexToStr = (hex) => {
+  let s = "";
+  for (let i = 0; i + 4 <= hex.length; i += 4) {
+    const code = parseInt(hex.slice(i, i + 4), 16);
+    if (Number.isFinite(code)) s += String.fromCharCode(code);
+  }
+  return s;
+};
+
+const bumpLast = (base, i) =>
+  base ? base.slice(0, -1) + String.fromCharCode(base.charCodeAt(base.length - 1) + i) : "";
+
+function parseCMap(text) {
+  const map = new Map();
+  // Codes are one byte in the Type 3 fonts Chrome emits for CFF faces, two in an
+  // Identity-H font; the codespace range says which.
+  const space = /begincodespacerange\s*<([0-9A-Fa-f]+)>/.exec(text);
+  map.width = space ? space[1].length : 4;
+  for (const block of text.matchAll(/beginbfchar([\s\S]*?)endbfchar/g)) {
+    for (const pair of block[1].matchAll(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g)) {
+      map.set(parseInt(pair[1], 16), hexToStr(pair[2]));
+    }
+  }
+  for (const block of text.matchAll(/beginbfrange([\s\S]*?)endbfrange/g)) {
+    for (const r of block[1].matchAll(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*(?:<([0-9A-Fa-f]+)>|\[([\s\S]*?)\])/g)) {
+      const lo = parseInt(r[1], 16), hi = parseInt(r[2], 16);
+      if (r[3] !== undefined) {
+        const base = hexToStr(r[3]);
+        for (let c = lo; c <= hi && c - lo < 4096; c++) map.set(c, bumpLast(base, c - lo));
+      } else if (r[4] !== undefined) {
+        const items = [...r[4].matchAll(/<([0-9A-Fa-f]+)>/g)].map((x) => hexToStr(x[1]));
+        items.forEach((s, i) => { if (lo + i <= hi) map.set(lo + i, s); });
+      }
+    }
+  }
+  return map;
+}
+
+/** Resource name ("F4") -> glyph map, for every font the page can select. */
+async function pdfFontMaps(u8, raw, objects) {
+  const byName = new Map();
+  const linkFont = (dict) => {
+    for (const f of dict.matchAll(/\/([A-Za-z0-9]+)\s+(\d+)\s+0\s+R/g)) byName.set(f[1], +f[2]);
+  };
+
+  for (const m of raw.matchAll(/\/Font\s*<<([\s\S]{0,6000}?)>>/g)) linkFont(m[1]);
+  for (const m of raw.matchAll(/\/Font\s+(\d+)\s+0\s+R/g)) {
+    const dict = objects.get(+m[1]);
+    if (dict) linkFont(raw.slice(dict.from, dict.to));
+  }
+
+  const maps = new Map();
+  for (const [name, num] of byName) {
+    const font = objects.get(num);
+    if (!font) continue;
+    const toUnicode = /\/ToUnicode\s+(\d+)\s+0\s+R/.exec(raw.slice(font.from, font.to));
+    if (!toUnicode) continue;
+    const cmapObj = objects.get(+toUnicode[1]);
+    if (!cmapObj) continue;
+    const cmap = parseCMap(await pdfStreamText(u8, raw, cmapObj.from, cmapObj.to));
+    if (cmap.size) maps.set(name, cmap);
+  }
+  return maps;
+}
+
+function pdfLiteral(body) {
+  let buf = "", j = 0;
+  while (j < body.length) {
+    const ch = body[j];
+    if (ch === "\\") {
+      const oct = /^[0-7]{1,3}/.exec(body.slice(j + 1, j + 4));
+      if (oct) { buf += String.fromCharCode(parseInt(oct[0], 8)); j += 1 + oct[0].length; continue; }
+      const nx = body[j + 1] || "";
+      buf += PDF_ESCAPES[nx] ?? nx;
+      j += 2;
+      continue;
+    }
+    buf += ch;
+    j++;
+  }
+  return buf;
+}
+
+function pdfHexText(hex, font) {
+  const clean = hex.replace(/[^0-9A-Fa-f]/g, "");
+  const width = (font && font.width) || 4;
+  let s = "";
+  for (let i = 0; i + width <= clean.length; i += width) {
+    const code = parseInt(clean.slice(i, i + width), 16);
+    if (font) { if (font.has(code)) s += font.get(code); }
+    else s += String.fromCharCode(code);
+  }
+  return s;
+}
+
+/** One BT..ET run: the font it selects, then every string it draws. */
+function pdfBlockText(block, fonts) {
+  let font = null, out = "";
+  // Chrome marks glyphs whose ToUnicode entry points at a private-use code
+  // (dashes, some digits, ligatures) with the real characters in /ActualText,
+  // as either (literal) or <hex>. Use those instead of the glyph code.
+  const body = block.replace(
+    /\/[A-Za-z0-9]+\s*<<\s*\/ActualText\s*(?:\(((?:\\[\s\S]|[^\\)])*)\)|<([0-9A-Fa-f\s]+)>)\s*>>\s*BDC[\s\S]*?EMC/g,
+    (_, literal, hex) => {
+      const real = literal !== undefined
+        ? pdfLiteral(literal)
+        : hexToStr(hex).replace(/\uFEFF/g, "");
+      return `(${real.replace(/[\\()]/g, (c) => "\\" + c)})`;
+    },
+  );
+  const re = /\/([A-Za-z0-9]+)\s+[\d.]+\s+Tf|\(((?:\\[\s\S]|[^\\)])*)\)|<([0-9A-Fa-f\s]+)>/g;
+  for (const m of body.matchAll(re)) {
+    if (m[1]) { font = fonts.get(m[1]) || null; continue; }
+    if (m[2] !== undefined) { out += pdfLiteral(m[2]); continue; }
+    if (m[3] !== undefined) out += pdfHexText(m[3], font);
+  }
+  return out.replace(/[ \t]+/g, " ").trim();
+}
+
+async function pdfToText(u8) {
+  const raw = latin1(u8);
+  const objects = pdfObjectOffsets(raw);
+  const fonts = await pdfFontMaps(u8, raw, objects);
+  const lines = [];
+
+  for (const [, obj] of [...objects].sort((a, b) => a[1].from - b[1].from)) {
+    const body = await pdfStreamText(u8, raw, obj.from, obj.to);
+    if (!/\bBT\b/.test(body)) continue;
+
+    for (const block of body.split(/\bBT\b/).slice(1)) {
+      const text = pdfBlockText(block.split(/\bET\b/)[0], fonts);
+      if (text) lines.push(text);
+    }
+  }
+  return lines.join("\n");
+}
+
+/* ---- the sniffer ---- */
+
+function looksDelimited(text) {
+  const lines = text.split(/\r?\n/).filter((l) => l.trim()).slice(0, 6);
+  if (lines.length < 2) return false;
+  for (const d of ["\t", ",", ";", "|"]) {
+    const hits = lines.filter((l) => l.split(d).length >= 3).length;
+    if (hits >= Math.max(2, Math.ceil(lines.length / 2))) return true;
+  }
+  return false;
+}
+
+function detectText(text, filename) {
+  const name = String(filename || "").toLowerCase();
+  const body = text || "";
+  const head = body.slice(0, 20000);
+  if (/^\s*https?:\/\/\S+\s*$/i.test(body)) return "url";
+  if (name.endsWith(".ics") || /^\s*BEGIN:VCALENDAR/im.test(head)) return "ics";
+  if (name.endsWith(".html") || name.endsWith(".htm") || /<\s*(html|body|table|div|span|td|p|center)\b/i.test(head)) return "html";
+  if (name.endsWith(".csv") || name.endsWith(".tsv") || looksDelimited(body)) return "csv";
+  return "text";
+}
+
+async function loadInput(file) {
+  const name = file.name || "";
+  if (IMAGE_EXT.test(name)) return { kind: "image", name };
+
+  const u8 = new Uint8Array(await file.arrayBuffer());
+  const head = latin1(u8.subarray(0, 4));
+
+  if (head === "%PDF") {
+    return { kind: "pdf", name, text: await pdfToText(u8) };
+  }
+  if (u8[0] === 0x50 && u8[1] === 0x4b) {
+    const files = await unzip(u8);
+    if (files.has("word/document.xml")) return { kind: "docx", name, text: await docxText(files) };
+    if ([...files.keys()].some((n) => n.startsWith("xl/worksheets/"))) {
+      return { kind: "xlsx", name, text: await xlsxTsv(files) };
+    }
+    return { kind: "zip", name };
+  }
+  if (u8[0] === 0x89 || (u8[0] === 0xff && u8[1] === 0xd8) || head === "GIF8" || head === "RIFF") {
+    return { kind: "image", name };
+  }
+  // OLE2 container: the pre-2007 .doc/.xls formats, which need a different reader.
+  if (u8[0] === 0xd0 && u8[1] === 0xcf && u8[2] === 0x11 && u8[3] === 0xe0) {
+    return { kind: "legacy", name };
+  }
+
+  const text = new TextDecoder().decode(u8);
+  return { kind: detectText(text, name), name, text };
+}
+
+/* ---- one entry point ---- */
+
+const EMPTY_MESSAGES = {
+  html: "No shifts found in that page — is it a schedule?",
+  ics: "No timed events in that calendar file (all-day events are skipped).",
+  csv: "No shifts found in that table — it needs a date column plus start and end times (or hours).",
+  pdf: "No readable text came out of that PDF — it's probably a scan or a photo.",
+  docx: "No shifts found in that document.",
+  text: "No shifts found in that text. A line like “Dec 1 10:45 AM – 8:15 PM” is enough.",
+};
+
+function rangeLabel(shifts) {
+  const a = shifts[0].date, b = shifts[shifts.length - 1].date;
+  if (a.y === b.y && a.mo === b.mo) return `${fullMonth(a.mo)} ${a.y}`;
+  return `${MON_S[a.mo - 1]} ${a.y} – ${MON_S[b.mo - 1]} ${b.y}`;
+}
+
+function formatLabel(kind) {
+  return {
+    html: "the HTML page", ics: "a calendar file", csv: "a spreadsheet",
+    xlsx: "a spreadsheet", docx: "a Word document", pdf: "a PDF", text: "text",
+  }[kind] || "the input";
+}
+
+function parseAny(input) {
+  const text = input.text || "";
+  const kind = input.kind || detectText(text, input.name);
+  const tzName = input.tzName || "";
+
+  if (kind === "url") {
+    throw new Error("That's a link to a scheduling portal — the app can't sign in or fetch pages. " +
+      "Open it in your browser, then copy the schedule (or save the page as .html) and drop it here.");
+  }
+
+  let result;
+  if (kind === "ics") result = parseIcs(text, tzName);
+  else if (kind === "html") result = parseHtml(text);
+  else if (kind === "csv" || kind === "xlsx") result = shiftsFromRows(csvRows(text, pickDelim(text)));
+  else result = shiftsFromText(text);
+
+  const shifts = result.shifts.slice().sort(
+    (a, b) => isoOf(a.date).localeCompare(isoOf(b.date)) || a.startMin - b.startMin);
+  if (!shifts.length) {
+    throw new Error((EMPTY_MESSAGES[kind] || EMPTY_MESSAGES.text) +
+      " Paste the schedule text if the file didn't carry any.");
+  }
+  return { shifts, title: result.title || rangeLabel(shifts), warnings: result.warnings || [], kind };
+}
+
+/* ---------------------------------------------------------------- timezones */
+
+function tzOffsetMs(timeZone, date) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone, hour12: false,
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit",
+  }).formatToParts(date);
+  const get = (t) => Number(parts.find((p) => p.type === t).value);
+  const hour = get("hour") === 24 ? 0 : get("hour");
+  const asUtc = Date.UTC(get("year"), get("month") - 1, get("day"), hour, get("minute"), get("second"));
+  return asUtc - date.getTime();
+}
+
+/** Wall-clock time in `timeZone` -> the UTC instant that shows that clock time there. */
+function wallToUtcMs(y, mo, d, minutes, timeZone) {
+  const guess = Date.UTC(y, mo - 1, d, 0, minutes);   // minutes may exceed a day; Date.UTC rolls over
+  let offset = tzOffsetMs(timeZone, new Date(guess));
+  let ts = guess - offset;
+  const offset2 = tzOffsetMs(timeZone, new Date(ts));
+  if (offset2 !== offset) ts = guess - offset2;        // DST boundary correction
+  return ts;
+}
+
+function zoneAbbrev(timeZone, date) {
+  const p = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "short" })
+    .formatToParts(date)
+    .find((x) => x.type === "timeZoneName");
+  return p ? p.value : "";
+}
+
+function validZone(name) {
+  if (!name) return true;
+  try { new Intl.DateTimeFormat("en-US", { timeZone: name }); return true; }
+  catch { return false; }
+}
+
+/* ---------------------------------------------------------------- ics */
+
+function utcStamp(ms) {
+  const d = new Date(ms);
+  return `${d.getUTCFullYear()}${pad2(d.getUTCMonth() + 1)}${pad2(d.getUTCDate())}` +
+         `T${pad2(d.getUTCHours())}${pad2(d.getUTCMinutes())}00Z`;
+}
+
+function floatingStamp(date, minutes) {
+  const d = new Date(Date.UTC(date.y, date.mo - 1, date.d, 0, minutes));
+  return `${d.getUTCFullYear()}${pad2(d.getUTCMonth() + 1)}${pad2(d.getUTCDate())}` +
+         `T${pad2(d.getUTCHours())}${pad2(d.getUTCMinutes())}00`;
+}
+
+function escapeIcs(text) {
+  return String(text)
+    .replace(/\\/g, "\\\\")
+    .replace(/;/g, "\\;")
+    .replace(/,/g, "\\,")
+    .replace(/\n/g, "\\n");
+}
+
+function fold(line, limit = 75) {
+  if (enc.encode(line).length <= limit) return [line];
+  const out = [];
+  let buf = "";
+  for (const ch of line) {
+    if (enc.encode(buf + ch).length > limit) { out.push(buf); buf = " " + ch; }
+    else buf += ch;
+  }
+  out.push(buf);
+  return out;
+}
+
+function mergeByDay(shifts) {
+  const days = new Map();
+  for (const s of shifts) {
+    const key = isoOf(s.date);
+    let day = days.get(key);
+    if (!day) days.set(key, (day = { date: s.date, store: "", parts: [] }));
+    day.store = day.store || s.store || "";
+    day.parts.push([s.startMin, s.startMin + s.span]);
+  }
+  return [...days.keys()].sort().map((key) => {
+    const day = days.get(key);
+    const parts = day.parts.slice().sort((a, b) => a[0] - b[0]);
+    const gaps = [];
+    for (let i = 1; i < parts.length; i++) {
+      if (parts[i][0] > parts[i - 1][1]) gaps.push([parts[i - 1][1], parts[i][0]]);
+    }
+    return {
+      date: day.date,
+      store: day.store,
+      start: parts[0][0],
+      end: Math.max(...parts.map((p) => p[1])),
+      gaps,
+    };
+  });
+}
+
+function buildIcs(state) {
+  const { shifts, title, store, tzName } = state;
+  const stamp = utcStamp(Date.now());
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Shift2Cal//calendar.ics//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    `X-WR-CALNAME:${escapeIcs(`Work Schedule (${title})`)}`,
+    `X-WR-CALDESC:${escapeIcs(`Work shifts for ${title}.`)}`,
+    "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
+    "X-PUBLISHED-TTL:PT12H",
+  ];
+  if (tzName) lines.push(`X-WR-TIMEZONE:${tzName}`);
+
+  for (const day of mergeByDay(shifts)) {
+    const span = day.end - day.start;
+    let dtstart, dtend, zoneNote;
+    if (tzName) {
+      const startMs = wallToUtcMs(day.date.y, day.date.mo, day.date.d, day.start, tzName);
+      const endMs = wallToUtcMs(day.date.y, day.date.mo, day.date.d, day.end, tzName);
+      dtstart = utcStamp(startMs);
+      dtend = utcStamp(endMs);
+      zoneNote = `${tzName} (${zoneAbbrev(tzName, new Date(startMs))})`;
+    } else {
+      dtstart = floatingStamp(day.date, day.start);
+      dtend = floatingStamp(day.date, day.end);
+      zoneNote = "local time";
+    }
+
+    const location = day.store || store;
+    const summary = `${clock12(day.start)} - ${clock12(day.end)}`;
+    let desc = location ? `Shift at store ${location}` : "Shift";
+    desc += `.\\n${summary} (${hoursLabel(span)} start to finish, ${zoneNote}).`;
+    if (day.gaps.length) {
+      const breaks = day.gaps
+        .map(([a, b]) => `${clock12(a)} - ${clock12(b)} (${hoursLabel(b - a)})`)
+        .join(", ");
+      desc += `\\n${day.gaps.length > 1 ? "Breaks" : "Break"} ${breaks}.`;
+    }
+
+    lines.push(
+      "BEGIN:VEVENT",
+      `UID:${day.date.y}${pad2(day.date.mo)}${pad2(day.date.d)}-${location || "shift"}@shift2cal`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART:${dtstart}`,
+      `DTEND:${dtend}`,
+      `SUMMARY:${escapeIcs(summary)}`
+    );
+    if (location) lines.push(`LOCATION:${escapeIcs(location)}`);
+    lines.push(
+      `DESCRIPTION:${desc}`,
+      "STATUS:CONFIRMED",
+      "TRANSP:OPAQUE",
+      "END:VEVENT"
+    );
+  }
+
+  lines.push("END:VCALENDAR");
+  return lines.flatMap((line) => fold(line)).join("\r\n") + "\r\n";
+}
+
+/* ---------------------------------------------------------------- formatting */
+
+function fmtTime(minutes) {
+  const h = Math.floor((minutes % 1440) / 60), m = minutes % 60;
+  return `${h % 12 || 12}:${pad2(m)}${h < 12 ? "a" : "p"}`;
+}
+function clock12(minutes) {
+  const h = Math.floor((minutes % 1440) / 60), m = minutes % 60;
+  return `${h % 12 || 12}:${pad2(m)} ${h < 12 ? "AM" : "PM"}`;
+}
+function hoursLabel(minutes) {
+  const h = Math.floor(minutes / 60), m = minutes % 60;
+  return m ? `${h}h ${pad2(m)}m` : `${h}h`;
+}
+function hoursShort(minutes) {
+  const v = Math.round((minutes / 60) * 100) / 100;
+  return `${String(v).replace(/\.00$/, "").replace(/(\.\d)0$/, "$1")}h`;
+}
+
+/* ---------------------------------------------------------------- remembered */
+
+/* The desktop app runs this page from file:// inside its own browser profile, so
+   localStorage survives between launches: the timezone and the last export come
+   back next time. If storage is unavailable (private window, full quota) the app
+   still works, it just forgets. */
+
+const PREFS_KEY = "shift2cal.v1";
+const MAX_SAVED_EXPORT = 2e6;          // comfortably inside the usual 5 MB quota
+
+function loadPrefs() {
+  try { return JSON.parse(localStorage.getItem(PREFS_KEY) || "{}") || {}; }
+  catch { return {}; }
+}
+
+function savePrefs(patch) {
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ ...loadPrefs(), ...patch })); }
+  catch { /* forget it rather than break the page */ }
+}
+
+/* ---------------------------------------------------------------- state + render */
+
+const state = { shifts: [], title: "", store: "", tzName: "", ics: "", kind: "" };
+window.scheduleState = state;   // handy for debugging in the console
+
+function render() {
+  const { shifts, title, tzName } = state;
+  const days = mergeByDay(shifts);                       // one row per working day
+
+  const startD = parseISO(isoOf(shifts[0].date));
+  const endD = parseISO(isoOf(shifts[shifts.length - 1].date));
+  const anchorMo = startD.getMonth() + 1;
+  const anchorYear = startD.getFullYear();
+  const totalDays = dayDiff(startD, endD) + 1;
+  const totalMin = shifts.reduce((a, s) => a + s.span, 0);
+  const daySpans = days.map((day) => day.end - day.start);
+  const maxDay = Math.max(...daySpans);
+  const busiest = days[daySpans.indexOf(maxDay)];
+
+  document.title = `Shift2Cal — ${title}`;
+  $("headTitle").textContent = title;
+
+  const zone = tzName ? zoneAbbrev(tzName, new Date(Date.UTC(anchorYear, anchorMo - 1, 1))) : "";
+  $("headSub").innerHTML =
+    `${MON_S[startD.getMonth()]} ${startD.getDate()} – ` +
+    `${MON_S[endD.getMonth()]} ${endD.getDate()}, ${endD.getFullYear()}` +
+    (tzName ? `<span class="tzbadge" title="${tzName}">${zone}</span>` : "  ·  floating local times");
+
+  $("stats").innerHTML = [
+    `<b>${shifts.length}</b> shifts`,
+    `<b>${days.length}</b> of ${totalDays} days`,
+    `<b>${hoursShort(totalMin)}</b> total`,
+    `avg <b>${hoursShort(totalMin / shifts.length)}</b>`,
+    `longest <b>${MON_S[busiest.date.mo - 1]} ${busiest.date.d} · ${hoursShort(maxDay)}</b>`,
+  ].join("  ·  ");
+
+  // group the working days into the Sunday-start weeks that contain them
+  const weeks = new Map();
+  for (const day of days) {
+    const d = parseISO(isoOf(day.date));
+    const ws = new Date(d.getFullYear(), d.getMonth(), d.getDate() - d.getDay());
+    const key = isoOf({ y: ws.getFullYear(), mo: ws.getMonth() + 1, d: ws.getDate() });
+    if (!weeks.has(key)) weeks.set(key, { start: ws, days: [], min: 0, shifts: 0 });
+    const week = weeks.get(key);
+    week.days.push(day);
+    week.min += day.end - day.start;
+    week.shifts += shifts.filter((s) => isoOf(s.date) === isoOf(day.date)).length;
+  }
+
+  const row = (day) => {
+    const d = parseISO(isoOf(day.date));
+    const gapMin = day.gaps.reduce((a, [x, y]) => a + (y - x), 0);
+    const brk = day.gaps.length
+      ? `${day.gaps.length > 1 ? "breaks" : "break"} ` +
+        day.gaps.map(([a, b]) => `${fmtTime(a)}–${fmtTime(b)}`).join(", ") +
+        ` (${hoursLabel(gapMin)})`
+      : "";
+    return `<div class="row ${day.start < 720 ? "am" : "pm"}">
+      <span class="d">${MON_S[d.getMonth()]} ${d.getDate()}</span>
+      <span class="t">${fmtTime(day.start)} – ${fmtTime(day.end)}</span>
+      <span class="h">${hoursShort(day.end - day.start)}</span>
+      <span class="b" title="${brk}">${brk}</span>
+    </div>`;
+  };
+
+  $("weeks").innerHTML = [...weeks.values()].map((week) => `<section class="wk">
+    <h2 class="wk-h"><span>Week of ${MON_S[week.start.getMonth()]} ${week.start.getDate()}</span>
+      <em>${week.shifts} shift${week.shifts === 1 ? "" : "s"}</em><b>${hoursShort(week.min)}</b></h2>
+    ${week.days.map(row).join("")}
+  </section>`).join("");
+
+  $("note").innerHTML = (tzName
+    ? `Pinned to <b>${tzName}</b> (${zone}), so the .ics stores exact UTC instants and each shift
+       lands at the right moment in any calendar app.`
+    : `Times are exactly as printed and stored as <b>floating local times</b>, so they read the same
+       in every calendar app. Pick a timezone to pin them.`) +
+    ` Import <b>calendar.ics</b> for <b>${shifts.length}</b> events, or use Print / PDF.`;
+
+  $("out").hidden = false;
+}
+
+/* ---------------------------------------------------------------- ui wiring */
+
+function setStatus(text, kind) {
+  const el = $("status");
+  el.textContent = text;
+  el.className = "status" + (kind ? ` ${kind}` : "");
+}
+
+function resolvedZone() {
+  const pick = $("tzSelect").value;
+  if (pick === "") return { name: "" };
+  if (pick === "__sys") return { name: Intl.DateTimeFormat().resolvedOptions().timeZone };
+  if (pick === "__other") return { name: $("tzOther").value.trim() };
+  return { name: pick };
+}
+
+async function build(input) {
+  const text = (input && input.text) ?? $("src").value;
+  const name = (input && input.name) ?? ($("src").dataset.name || "");
+  const kind = (input && input.kind) ?? ($("src").dataset.kind || detectText(text || "", name));
+
+  if (!text || !text.trim()) {
+    setStatus("Paste a schedule first — or drop a file on the box.", "err");
+    return;
+  }
+
+  const { name: zoneName } = resolvedZone();
+  if (zoneName && !validZone(zoneName)) {
+    setStatus(`“${zoneName}” is not a timezone this browser knows. Use an IANA name such as America/Chicago.`, "err");
+    return;
+  }
+
+  try {
+    const { shifts, title, warnings, kind: found } = parseAny({ text, kind, name, tzName: zoneName });
+    const stores = [...new Set(shifts.map((s) => s.store).filter(Boolean))].sort();
+
+    state.shifts = shifts;
+    state.title = title;
+    state.store = stores[0] || "";
+    state.tzName = zoneName;
+    state.kind = found;
+
+    state.ics = buildIcs(state);
+    render();
+    savePrefs({
+      tz: $("tzSelect").value,
+      tzOther: $("tzOther").value.trim(),
+      name,
+      export: text.length <= MAX_SAVED_EXPORT ? text : "",
+    });
+
+    $("icsBtn").disabled = false;
+    $("pdfBtn").disabled = false;
+    $("panel").hidden = true;
+    $("summaryPanel").hidden = false;
+    $("summaryText").innerHTML = `<b>${title}</b> · ${shifts.length} shifts · ` +
+      `${hoursShort(shifts.reduce((a, s) => a + s.span, 0))} · ` +
+      `${zoneName ? `pinned to ${zoneName}` : "floating times"} · ` +
+      `from ${formatLabel(found)}`;
+
+    const bits = [];
+    if (warnings.length) bits.push(warnings.length + " warning" + (warnings.length === 1 ? "" : "s") + ": " + warnings[0]);
+    if (stores.length > 1) bits.push(`multiple stores: ${stores.join(", ")}`);
+    setStatus(bits.length ? bits.join(" · ") : "Ready — download the .ics or print to PDF.", bits.length ? "" : "ok");
+    // #status lives inside the now-collapsed panel, so mirror it by the summary.
+    $("summaryStatus").textContent = bits.length ? bits.join(" · ") : "";
+    $("summaryStatus").className = "status" + (bits.length ? "" : " ok");
+  } catch (err) {
+    setStatus(err.message || String(err), "err");
+    $("out").hidden = true;
+    $("icsBtn").disabled = true;
+    $("pdfBtn").disabled = true;
+  }
+}
+
+function downloadIcs() {
+  if (!state.ics) return;
+  const blob = new Blob([state.ics], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "calendar.ics";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function readFile(file) {
+  if (!file) return;
+  const name = file.name || "file";
+  setStatus(`Reading ${name}…`);
+
+  try {
+    const input = await loadInput(file);
+    if (input.kind === "image") {
+      throw new Error(`${name} is an image — there's no OCR here. Paste the schedule text, or drop the PDF, HTML, spreadsheet or Word file.`);
+    }
+    if (input.kind === "zip") {
+      throw new Error(`${name} is an archive I can't read. Save the schedule as .csv or .xlsx, or paste the text.`);
+    }
+    if (input.kind === "legacy") {
+      throw new Error(`${name} is the old .doc/.xls format. Save it as .docx or .xlsx (or .csv), or paste the schedule text.`);
+    }
+    if (!input.text || !input.text.trim()) {
+      throw new Error(`No text came out of ${name}. If it's a scan or a photo, paste the schedule text instead.`);
+    }
+
+    $("src").value = input.text;
+    $("src").dataset.name = name;
+    $("src").dataset.kind = input.kind;
+    setStatus(`Loaded ${name} (${fmtBytes(file.size)}) — building…`);
+    await build({ text: input.text, kind: input.kind, name });
+  } catch (err) {
+    setStatus(err.message || String(err), "err");
+  }
+}
+
+function wire() {
+  $("buildBtn").addEventListener("click", build);
+  $("icsBtn").addEventListener("click", downloadIcs);
+  $("pdfBtn").addEventListener("click", () => window.print());
+  $("editBtn").addEventListener("click", () => {
+    $("panel").hidden = false;
+    $("summaryPanel").hidden = true;
+    $("src").focus();
+  });
+  $("fileInput").addEventListener("change", (e) => readFile(e.target.files[0]));
+  // Editing the text by hand means it is no longer the file that was loaded.
+  $("src").addEventListener("input", () => { delete $("src").dataset.kind; });
+
+  $("tzSelect").addEventListener("change", () => {
+    const other = $("tzSelect").value === "__other";
+    $("tzOther").hidden = !other;
+    if (other) $("tzOther").focus();
+    if (state.shifts.length) build();   // keep the view in sync with the choice
+  });
+  $("tzOther").addEventListener("keydown", (e) => { if (e.key === "Enter") build(); });
+
+  $("src").addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); build(); }
+  });
+
+  // The whole card is the drop target; the textarea inside it inherits it.
+  const zone = $("drop");
+  ["dragenter", "dragover"].forEach((ev) => zone.addEventListener(ev, (e) => {
+    e.preventDefault(); zone.classList.add("drag");
+  }));
+  ["dragleave", "drop"].forEach((ev) => zone.addEventListener(ev, (e) => {
+    if (ev === "dragleave" && e.relatedTarget && zone.contains(e.relatedTarget)) return;
+    e.preventDefault(); zone.classList.remove("drag");
+    if (ev === "drop" && e.dataTransfer.files.length) readFile(e.dataTransfer.files[0]);
+  }));
+  window.addEventListener("dragover", (e) => e.preventDefault());
+  window.addEventListener("drop", (e) => {
+    if (zone.contains(e.target)) return;        // already handled above
+    e.preventDefault();
+    if (e.dataTransfer.files.length) readFile(e.dataTransfer.files[0]);
+  });
+
+  // restore the last session: the timezone first, then the export it came from
+  const saved = loadPrefs();
+  const pick = saved.tz ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const known = [...$("tzSelect").options].some((o) => o.value === pick);
+  $("tzSelect").value = known ? pick : "__other";
+  $("tzOther").hidden = known && pick !== "__other";
+  if (!$("tzOther").hidden) $("tzOther").value = saved.tzOther || (known ? "" : pick);
+
+  if (saved.export) {
+    $("src").value = saved.export;
+    if (saved.name) $("src").dataset.name = saved.name;
+    build();
+    if (!$("out").hidden) {
+      setStatus(`Restored your last export${saved.name ? ` (${saved.name})` : ""} — drop the new month's file to replace it.`, "ok");
+    }
+  } else {
+    const zone = resolvedZone().name;
+    setStatus(zone
+      ? `Paste or drop a schedule to begin. Times will be pinned to ${zone}.`
+      : "Paste or drop a schedule to begin. Times stay floating, as printed.");
+  }
+}
+
+wire();
+</script>
+</body>
+</html>
