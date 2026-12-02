@@ -26,9 +26,9 @@ Open `index.html` in any modern browser, drop the file on the page (or paste the
 ## Use the command line
 
 ```bash
-python3 build_schedule.py export-2026-12.html --tz America/Chicago
-python3 build_schedule.py export-2026-12.html --tz America/Chicago --pdf
-python3 build_schedule.py export-2026-12.html --out ~/calendars --name "December shifts"
+python3 build_schedule.py sample-export.html --tz America/Chicago
+python3 build_schedule.py sample-export.html --tz America/Chicago --pdf
+python3 build_schedule.py sample-export.html --out ~/calendars --name "December shifts"
 ```
 
 It writes `calendar.ics` and `schedule.html` (plus `schedule.pdf` with `--pdf`) next to the export, or into `--out`.
@@ -63,7 +63,7 @@ they cannot drift apart.
 | `index.html` | the whole app: styles, UI, parsers, `.ics` and print output |
 | `build_schedule.py` | command-line builder, renders the app's stylesheet |
 | `check_merge.mjs`, `check_formats.mjs`, `merge-cases.json` | test fixtures and harnesses |
-| `export-2026-12.html` | a sample schedule export used by the tests |
+| `sample-export.html` | a sample schedule export used by the tests |
 | `linux/` | launcher, `.desktop` entry, Debian control files, build script |
 
 ## License

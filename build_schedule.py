@@ -646,7 +646,7 @@ def main(argv: list[str] | None = None) -> int:
         epilog="""examples:
   python3 build_schedule.py export.html
   python3 build_schedule.py export.html --tz America/New_York --pdf
-  python3 build_schedule.py export.html --out ~/calendars --name "Store 0690 shifts"
+  python3 build_schedule.py export.html --out ~/calendars --name "Store 4321 shifts"
 """,
     )
     ap.add_argument(

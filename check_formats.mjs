@@ -54,12 +54,12 @@ if (typeof parseAny !== "function" || typeof detectText !== "function") {
 const CASES = [
   {
     name: "portal html export",
-    file: "export-2026-12.html",
-    text: readFileSync(new URL("export-2026-12.html", here), "utf8"),
+    file: "sample-export.html",
+    text: readFileSync(new URL("sample-export.html", here), "utf8"),
     kind: "html",
-    shifts: 42,
-    first: { date: "2026-11-29", start: 705, span: 390 },
-    title: "December 2026",
+    shifts: 24,
+    first: { date: "2027-06-01", start: 510, span: 480 },
+    title: "June 2027",
   },
   {
     name: "plain text, split shift over two lines",
@@ -78,10 +78,10 @@ const CASES = [
   {
     name: "csv with a header row",
     kind: "csv",
-    text: ["Date,Start,End,Store", "12/1/2026,10:45 AM,8:15 PM,0690", "12/2/2026,9:00,17:00,0690"].join("\n"),
+    text: ["Date,Start,End,Store", "12/1/2026,10:45 AM,8:15 PM,4321", "12/2/2026,9:00,17:00,4321"].join("\n"),
     shifts: 2,
     first: { date: "2026-12-01", start: 645, span: 570 },
-    store: "0690",
+    store: "4321",
   },
   {
     name: "ics with UTC and floating events",
@@ -95,7 +95,7 @@ const CASES = [
       "DTSTART:20261201T154500Z",
       "DTEND:20261202T001500Z",
       "SUMMARY:10:45 AM - 8:15 PM",
-      "LOCATION:0690",
+      "LOCATION:4321",
       "END:VEVENT",
       "BEGIN:VEVENT",
       "UID:b",
